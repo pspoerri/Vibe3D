@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.2 — 2026-11-28
+
+- **Maintenance release.** The libraries the app is built on are updated — three.js 0.187, React 19.3
+  and CodeMirror among them — and it is now built and tested on Node 26. Nothing is meant to behave
+  differently.
+
 ## v0.6.1 — 2026-11-10
 
 - **An imported mesh shows at once.** Importing a file now also places it in the source as a new
