@@ -393,7 +393,7 @@ test('a chunk carrying the same thought as `reasoning` and as `reasoning_details
   ])
 })
 
-test('latestModels is the default, then the -latest aliases: the named vendors in order, then the rest, alphabetical within', () => {
+test('latestModels is the -latest aliases: the default first, then the named vendors in order, then the rest, alphabetical within', () => {
   const model = (id: string) =>
     ({ id, name: id, context_length: 1, pricing: { prompt: '0', completion: '0' }, vision: false, maxOutput: null })
   // As fetchModels hands it over: sorted by name.
@@ -401,8 +401,9 @@ test('latestModels is the default, then the -latest aliases: the named vendors i
     '~anthropic/claude-haiku-latest',
     '~anthropic/claude-opus-latest',
     'anthropic/claude-opus-5',
-    'google/gemini-4-neon',
     '~google/gemini-flash-latest',
+    'google/gemini-neon-4',
+    '~google/gemini-neon-latest',
     '~moonshotai/kimi-latest',
     'openai/gpt-chat-latest',
     '~openai/gpt-latest',
@@ -411,7 +412,7 @@ test('latestModels is the default, then the -latest aliases: the named vendors i
     '~z-ai/glm-latest',
   ].map(model)
   expect(latestModels(models).map((m) => m.id)).toEqual([
-    'google/gemini-4-neon',
+    '~google/gemini-neon-latest',
     '~anthropic/claude-haiku-latest',
     '~anthropic/claude-opus-latest',
     'openai/gpt-chat-latest',
@@ -438,5 +439,5 @@ test('another host gets no OpenRouter headers, and its bare /models still lists,
     { id: 'qwen3', name: 'qwen3', context_length: 0, vision: false, maxOutput: null },
   ])
   expect(defaultModel(models, 'other')).toBe('llama4')
-  expect(defaultModel(models, 'openrouter')).toBe('google/gemini-4-neon')
+  expect(defaultModel(models, 'openrouter')).toBe('~google/gemini-neon-latest')
 })

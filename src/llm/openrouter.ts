@@ -3,7 +3,7 @@ import { sseData } from './sse'
 export const DEFAULT_BASE_URL = 'https://openrouter.ai/api/v1'
 /** One named constant: the catalogue moves and this is the only line to change. */
 /** OpenRouter's rolling alias: whatever Anthropic's newest Sonnet is, without a release here. */
-export const DEFAULT_MODEL = 'google/gemini-4-neon'
+export const DEFAULT_MODEL = '~google/gemini-neon-latest'
 
 const isOpenRouter = (baseUrl: string): boolean => /^https:\/\/openrouter\.ai\//.test(baseUrl)
 
@@ -404,7 +404,7 @@ async function loadModels(baseUrl: string, apiKey: string): Promise<readonly Mod
 /** The vendors pinned first in the Latest group, in this order (Kimi is `moonshotai/`; Alibaba has no alias). */
 const LATEST = ['anthropic/', 'openai/', 'google/', 'qwen/', 'moonshotai/']
 
-/** The default model, then the catalogue's rolling `…-latest` aliases: the LATEST vendors first, then the rest, each run alphabetical. */
+/** The catalogue's rolling `…-latest` aliases: the default first, then the LATEST vendors, then the rest, each run alphabetical. */
 export function latestModels(models: readonly ModelInfo[]): ModelInfo[] {
   const rank = (id: string) => {
     if (id === DEFAULT_MODEL) return -1
@@ -412,7 +412,7 @@ export function latestModels(models: readonly ModelInfo[]): ModelInfo[] {
     return i < 0 ? LATEST.length : i
   }
   // A stable sort over the already name-sorted list keeps each vendor's run alphabetical.
-  return models.filter((model) => model.id === DEFAULT_MODEL || model.id.endsWith('-latest')).sort((a, b) => rank(a.id) - rank(b.id))
+  return models.filter((model) => model.id.endsWith('-latest')).sort((a, b) => rank(a.id) - rank(b.id))
 }
 
 /** 0 when the id is unknown. Callers MUST guard `> 0` before dividing. */
