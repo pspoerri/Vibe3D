@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.6.3 — 2026-12-05
 
 - **Export is always on, and offers the project file.** **Project** sits beside 3MF, STL and OBJ
   and writes the same `.json` as **Export project** in the document menu. While nothing has
