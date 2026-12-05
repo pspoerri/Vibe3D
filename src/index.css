@@ -329,6 +329,7 @@ button.logo:hover { background: var(--accent-soft); }
   border: 1px solid var(--line); border-radius: 11px;
 }
 .format.on { border: 2px solid var(--accent); background: var(--accent-wash); padding: 11px 13px; }
+.format:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
 .format input { margin: 3px 0 0; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
 .format > span { display: flex; flex-direction: column; gap: 2px; }
 .format b { font-size: 15px; font-weight: 600; }
@@ -693,8 +694,8 @@ details.card > :not(summary) { margin: 0 12px 12px; }
 .start-prompt-row { display: flex; align-items: center; gap: 8px; }
 .start-prompt-row .chip-btn { font-size: 13px; padding: 6px 10px; border-radius: 8px; }
 .start-prompt-row .btn.primary { margin-left: auto; font-size: 15px; padding: 10px 18px; border-radius: 9px; }
-.start-or { margin: 0; font-size: 14px; color: var(--muted); }
-.start-or .link { font-size: 14px; }
+.start-or { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.start-or .chip-btn { font-size: 13px; padding: 6px 10px; border-radius: 8px; }
 .start-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .start-grid > section { display: flex; flex-direction: column; gap: 14px; }
 .start-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }

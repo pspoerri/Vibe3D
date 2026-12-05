@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Export is always on, and offers the project file.** **Project** sits beside 3MF, STL and OBJ
+  and writes the same `.json` as **Export project** in the document menu. While nothing has
+  compiled, such as in a new empty document, it is the only choice.
+- **The start window opens an empty document or a `.scad` file.** **Empty document** and
+  **Open .scad file** sit under the prompt; a file becomes a new document named after it, open
+  on the code.
+
 ## v0.6.2 — 2026-12-05
 
 - **Gemini Neon is the default model**, through OpenRouter's rolling `~google/gemini-neon-latest`
