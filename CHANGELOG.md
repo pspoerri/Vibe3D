@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.2 — 2026-12-05
+
+- **Gemini Neon is the default model**, through OpenRouter's rolling `~google/gemini-neon-latest`
+  alias (was Claude Sonnet Latest), and it heads the model picker. A browser that already saved
+  settings keeps its model.
+
 ## v0.6.1 — 2026-11-10
 
 - **An imported mesh shows at once.** Importing a file now also places it in the source as a new
