@@ -495,7 +495,6 @@ export function App() {
         session={session}
         atStart={!open}
         connected={connected}
-        canExport={canExport}
         onConnect={() => setConnectToken((n) => n + 1)}
         onChange={(next) => {
           setSession(next)
@@ -812,7 +811,6 @@ function TopBar({
   session,
   atStart,
   connected,
-  canExport,
   onConnect,
   onChange,
   onStart,
@@ -824,7 +822,6 @@ function TopBar({
   /** The start window is up: no document is on screen, so no document controls. */
   atStart: boolean
   connected: string | null
-  canExport: boolean
   onConnect: () => void
   onChange: (next: Session) => void
   onStart: () => void
@@ -993,7 +990,7 @@ function TopBar({
           {shared ? 'Link copied' : 'Share'}
         </button>
         <HelpButton onHelp={onHelp} />
-        <button type="button" className="btn primary" disabled={!canExport} onClick={onExport}>
+        <button type="button" className="btn primary" onClick={onExport}>
           Export
         </button>
       </div>

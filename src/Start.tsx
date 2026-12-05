@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { EXAMPLES } from './examples'
 import { toDataUrl } from './llm/images'
 import { downloadBlob } from './export/download'
-import { deleteDoc, newDoc, renameDoc, suggestName, UNTITLED, type Session } from './state/documents'
+import { deleteDoc, newDoc, renameDoc, suggestName, uniqueName, UNTITLED, type Session } from './state/documents'
 import { exportProject } from './state/project'
 import type { Units } from './state/units'
 import { fileName, Menu, whenEdited } from './ui'
@@ -146,13 +146,27 @@ export function StartWindow({
               </button>
             </div>
           </form>
-          <p className="start-or">
-            Or{' '}
-            <button type="button" className="link" onClick={() => create(UNTITLED, '', { edit: 'code' })}>
-              start with an empty document
-            </button>{' '}
-            and write OpenSCAD yourself.
-          </p>
+          <div className="start-or">
+            Or write OpenSCAD yourself:
+            <button type="button" className="chip-btn" onClick={() => create(UNTITLED, '', { edit: 'code' })}>
+              Empty document
+            </button>
+            <label className="chip-btn">
+              Open .scad file
+              <input
+                type="file"
+                aria-label="Open an OpenSCAD file"
+                accept=".scad"
+                onChange={(e) => {
+                  const file = e.target.files?.[0]
+                  e.target.value = ''
+                  if (!file) return
+                  const taken = session.docs.map((d) => d.name)
+                  void file.text().then((source) => create(uniqueName(file.name.replace(/\.scad$/i, ''), taken), source, { edit: 'code' }))
+                }}
+              />
+            </label>
+          </div>
         </section>
 
         <div className="start-grid">

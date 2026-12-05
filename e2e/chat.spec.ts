@@ -353,10 +353,11 @@ test('an auth failure does not mark the geometry stale or block export', async (
 
   await expect(page.locator('.chat-error')).toContainText('User not found.')
   // A network problem says nothing about the geometry: the HUD stays live and
-  // both exports stay enabled.
+  // the mesh formats stay on offer.
   await expect(page.locator('.error')).toBeHidden()
   await expect(page.locator('.stats.stale')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Export', exact: true })).toBeEnabled()
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Export' }).getByRole('radio', { name: /^3MF/ })).toBeEnabled()
 })
 
 test('dragging a slider previews without editing the document, then commits on release', async ({

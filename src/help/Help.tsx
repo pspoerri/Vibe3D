@@ -169,7 +169,8 @@ export function Help({ onClose }: { onClose: () => void }) {
             with "invalid config, load geometry data only": click OK, the parts and colours all
             load. Only a full Bambu project file avoids it, and that would carry printer settings
             this app should not choose for you. With a part selected, Export offers that part
-            alone.
+            alone. <b>Project</b> writes the project file, and is the only choice while nothing has
+            compiled.
           </li>
         </ul>
 
@@ -223,7 +224,8 @@ export function Help({ onClose }: { onClose: () => void }) {
           and <b>Restore</b> it or read the <b>Full diff</b>. <code>/undo</code> steps back one, and a
           change made from an older version simply becomes the next. <b>Share</b> copies a link with the source in it; whoever opens it gets a new
           document with that source and no conversation. The start window shows a thumbnail of
-          each document's last compile. <b>Export project</b>, in the menu under the document's name, writes one <code>.json</code> with source, versions,
+          each document's last compile, and opens an <b>Empty document</b> or a <code>.scad</code> file. <b>Export
+          project</b>, in the menu under the document's name or as <b>Project</b> in Export, writes one <code>.json</code> with source, versions,
           conversation and meshes — never the key; <b>Import project</b> reads it back as a new
           document. Documents live in this browser's storage, which a browser may evict when it
           needs space: export what you want to keep.

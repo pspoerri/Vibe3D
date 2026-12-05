@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 /** The Export dialog, end to end: the format, optionally the selected part alone, Download. */
 async function exportAs(page: Page, format: '3MF' | 'STL' | 'OBJ', part = false): Promise<void> {
   await page.getByRole('button', { name: 'Export', exact: true }).click()
-  const dialog = page.getByRole('dialog', { name: 'Export for printing' })
+  const dialog = page.getByRole('dialog', { name: 'Export' })
   if (part) await dialog.getByRole('button', { name: /^Part \d+ only$/ }).click()
   await dialog.getByRole('radio', { name: new RegExp(`^${format}`) }).check()
   await dialog.getByRole('button', { name: /^Download / }).click()

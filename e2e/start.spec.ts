@@ -141,6 +141,39 @@ test('a first visit opens documents with the editor closed; opened, it stays ope
   await expect(page.locator('.cm-content')).toContainText('plate_x = 60', { timeout: 90_000 })
 })
 
+test('an empty document opens on the code, and Export offers it as a project file', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Empty document' }).click({ timeout: 90_000 })
+  await expect(page.locator('.doc-name')).toHaveText('Untitled')
+  await expect(page.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true')
+
+  // Nothing to print yet, but the project is still worth keeping.
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Export' })
+  await expect(dialog.getByRole('radio', { name: /^3MF/ })).toBeDisabled()
+  await expect(dialog.getByRole('radio', { name: /^Project/ })).toBeChecked()
+  const download = page.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Download Untitled.json' }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toBe('Untitled.json')
+
+  // A never-compiled project still imports back.
+  await page.locator('.topbar input[type="file"]').setInputFiles((await file.path())!)
+  await expect(page.locator('.doc-name')).toHaveText('Untitled 2')
+})
+
+test('an OpenSCAD file opens as a new document named after it', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Open an OpenSCAD file').setInputFiles({
+    name: 'bracket.scad',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('cube([7, 8, 9]);\n'),
+  })
+  await expect(page.locator('.doc-name')).toHaveText('bracket')
+  await expect(page.locator('.tag', { hasText: '7.0 × 8.0 × 9.0 mm' })).toBeVisible({ timeout: 90_000 })
+  await expect(page.locator('.cm-content')).toContainText('cube([7, 8, 9]);')
+})
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 

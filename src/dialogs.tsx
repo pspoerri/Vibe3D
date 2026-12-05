@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
-import { EXTENSION, type DownloadFormat } from './export/download'
+import { downloadBlob, EXTENSION, type DownloadFormat } from './export/download'
 import { diffLines, hunks, type DiffLine } from './state/diff'
 import { EDIT, SAVED, type Doc, type Version } from './state/documents'
 import { fitsBed, printerOf } from './state/printers'
+import { exportProject } from './state/project'
 import { Dialog, fileName, whenEdited } from './ui'
 
 /** Who made a version, and how: the label is the prompt for a turn, a marker for anything else. */
@@ -163,13 +164,20 @@ export function VersionDiff({ doc, versionId, onClose }: { doc: Doc | null; vers
   )
 }
 
-const FORMATS: readonly { format: DownloadFormat; name: string; what: string }[] = [
+/** The project file is not a kernel format: it is written here, from the document, with no compile. */
+type Choice = DownloadFormat | 'project'
+
+const FORMATS: readonly { format: Choice; name: string; what: string }[] = [
   { format: '3mf', name: '3MF', what: 'Keeps parts separate and their colours. Opens in PrusaSlicer, Bambu Studio, Orca and Cura.' },
   { format: 'binstl', name: 'STL', what: 'One mesh. Works everywhere, loses part boundaries and colour.' },
   { format: 'obj', name: 'OBJ', what: 'With a colour file beside it, for rendering tools.' },
+  { format: 'project', name: 'Project', what: 'One .json with the source, every version and the conversation, never the key. Import project reads it back.' },
 ]
 
-/** One Export: a format with its reason, whole model or the selected part, and the bed check. */
+/**
+ * One Export: a format with its reason, whole model or the selected part, and the bed check.
+ * With nothing compiled only the project file can go, so it is the one chosen.
+ */
 export function ExportDialog({
   open,
   doc,
@@ -195,21 +203,29 @@ export function ExportDialog({
   onClose: () => void
   onExport: (format: DownloadFormat, part: number | null) => Promise<boolean>
 }) {
-  const [format, setFormat] = useState<DownloadFormat>('3mf')
+  const [picked, setFormat] = useState<Choice>('3mf')
   const [alone, setAlone] = useState(false)
-  const only = alone && part ? part : null
+  const format: Choice = size ? picked : 'project'
+  const project = format === 'project'
+  const only = alone && part && !project ? part : null
   const measured = only ? only.size : size
   const printer = printerOf(bed)
-  const name = `${fileName(doc ? doc.name : 'model')}${only ? ` part ${only.n}` : ''}.${EXTENSION[format]}`
+  const name = `${fileName(doc ? doc.name : 'model')}${only ? ` part ${only.n}` : ''}.${project ? 'json' : EXTENSION[format]}`
+  const download = () => {
+    if (format !== 'project') return void onExport(format, only?.n ?? null).then((ok) => ok && onClose())
+    if (!doc) return
+    downloadBlob(new TextEncoder().encode(exportProject(doc)), name, 'application/json')
+    onClose()
+  }
   return (
-    <Dialog open={open} onClose={onClose} label="Export for printing" className="export">
+    <Dialog open={open} onClose={onClose} label="Export" className="export">
       <div className="dialog-head">
-        <h2>Export for printing</h2>
+        <h2>Export</h2>
         <button type="button" className="dialog-x" aria-label="Close" onClick={onClose}>
           ×
         </button>
       </div>
-      <div className="seg wide" role="group" aria-label="What to export">
+      <div className="seg wide" role="group" aria-label="What to export" hidden={project}>
         <button type="button" aria-pressed={!only} onClick={() => setAlone(false)}>
           Whole model{parts > 1 ? ` · ${parts} parts` : ''}
         </button>
@@ -226,7 +242,13 @@ export function ExportDialog({
       <div className="formats" role="radiogroup" aria-label="Format">
         {FORMATS.map((f) => (
           <label key={f.format} className={format === f.format ? 'format on' : 'format'}>
-            <input type="radio" name="format" checked={format === f.format} onChange={() => setFormat(f.format)} />
+            <input
+              type="radio"
+              name="format"
+              checked={format === f.format}
+              disabled={!size && f.format !== 'project'}
+              onChange={() => setFormat(f.format)}
+            />
             <span>
               <b>
                 {f.name}
@@ -237,7 +259,7 @@ export function ExportDialog({
           </label>
         ))}
       </div>
-      {measured && (
+      {measured && !project && (
         <p className={fitsBed(measured, bed) ? 'fit ok' : 'fit bad'}>
           {fitsBed(measured, bed)
             ? `✓ Fits your ${printer ?? 'printer'} (${bed.join(' × ')} mm)`
@@ -248,8 +270,8 @@ export function ExportDialog({
       <button
         type="button"
         className="btn primary big"
-        disabled={exporting || !size}
-        onClick={() => void onExport(format, only?.n ?? null).then((ok) => ok && onClose())}
+        disabled={exporting || !doc}
+        onClick={download}
       >
         {exporting ? 'Exporting…' : `Download ${name}`}
       </button>

@@ -198,7 +198,8 @@ The active tool's options appear above it.
   thickness.
 - **Measure** takes two clicks on the part and shows the distance with its axis deltas.
 - **Export** offers 3MF, STL or OBJ, for the whole model or the part you clicked, and says
-  whether it fits your printer.
+  whether it fits your printer. It also offers the project file, which is the only choice while
+  nothing has compiled yet.
 
 You choose the printer under **Printer** in Settings, either a preset or your own build volume.
 The plate outline follows it, and the model is told when the part does not fit.
@@ -211,12 +212,13 @@ document's name, lists the versions with what each one changed, and offers **Res
 **Full diff**. `/undo` steps back one version. A change made from an older version becomes the
 next version.
 
-New, Rename, Delete and the project file are in the menu under the document's name. **Share**
+The start window opens an **Empty document** or a `.scad` file (**Open .scad file**) on the
+code. New, Rename, Delete and the project file are in the menu under the document's name. **Share**
 copies a link that contains the source, and opening the link creates a new document.
 
 Documents, their versions and their conversations are stored in this browser's IndexedDB.
-**Export project** writes one `.json` file that you can keep or import anywhere. It never
-contains the key.
+**Export project**, in the document menu or as **Project** in **Export**, writes one `.json`
+file that you can keep or import anywhere. It never contains the key.
 
 ## Layout and help
 

@@ -178,7 +178,7 @@ export function nameFromFirstTurn(session: Session, source: string): Session {
   if (doc.named) return session
   const taken = session.docs.filter((d) => d.id !== doc.id).map((d) => d.name)
   const heading = headingOf(source)
-  const name = heading === null ? doc.name : dedupe(heading, taken)
+  const name = heading === null ? doc.name : uniqueName(heading, taken)
   if (name === UNTITLED) return session
   return withDoc(session, { ...doc, name, named: true })
 }
@@ -520,7 +520,7 @@ export function nameFromPrompt(prompt: string, taken: readonly string[]): string
     name = `${(space > MAX_NAME / 2 ? cut.slice(0, space) : cut).trimEnd()}…`
   }
   name = name.charAt(0).toUpperCase() + name.slice(1)
-  return dedupe(name, taken)
+  return uniqueName(name, taken)
 }
 
 /** Own-line `//` comments only: a trailing `// [20:120]` is a slider range. */
@@ -547,17 +547,18 @@ function headingOf(source: string): string | null {
  * name that collides is worse than no derived name at all.
  */
 export function suggestName(source: string, taken: readonly string[]): string {
-  return dedupe(derive(source), taken)
+  return uniqueName(derive(source), taken)
 }
 
 /** Records the name it hands back, so the next row is deduped against it too. */
 function pushName(name: string, taken: string[]): string {
-  const unique = dedupe(name, taken)
+  const unique = uniqueName(name, taken)
   taken.push(unique)
   return unique
 }
 
-function dedupe(base: string, taken: readonly string[]): string {
+/** `base`, or `base 2`, `base 3`… — the first not in `taken`. */
+export function uniqueName(base: string, taken: readonly string[]): string {
   if (!taken.includes(base)) return base
   let n = 2
   while (taken.includes(`${base} ${n}`)) n++
