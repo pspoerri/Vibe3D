@@ -57,8 +57,8 @@ async function seedKey(page: Page): Promise<void> {
       body: JSON.stringify({
         data: [
           {
-            id: 'google/gemini-4-neon',
-            name: 'Gemini 4 Neon',
+            id: '~google/gemini-neon-latest',
+            name: 'Gemini Neon Latest',
             context_length: 1048576,
             architecture: { input_modalities: ['text', 'image'] },
             pricing: { prompt: '0.00000075', completion: '0.00000375' },
@@ -1355,8 +1355,8 @@ test('switching the model applies to the meter and to the next request', async (
       body: JSON.stringify({
         data: [
           {
-            id: 'google/gemini-4-neon',
-            name: 'Gemini 4 Neon',
+            id: '~google/gemini-neon-latest',
+            name: 'Gemini Neon Latest',
             context_length: 1048576,
             architecture: { input_modalities: ['text', 'image'] },
             pricing: { prompt: '0.00000075', completion: '0.00000375' },
@@ -1389,7 +1389,7 @@ test('switching the model applies to the meter and to the next request', async (
   await check.getByRole('button', { name: 'Low' }).click()
   await expect(composerCheck).toHaveValue('low')
   // The list is only the rolling aliases; any other id goes through Other.
-  await expect(modelSelect.locator('option')).toHaveText(['Gemini 4 Neon · reads images', 'Other model…'])
+  await expect(modelSelect.locator('option')).toHaveText(['Gemini Neon Latest · reads images', 'Other model…'])
   await modelSelect.selectOption({ label: 'Other model…' })
   await settings.getByLabel('Model', { exact: true }).fill('qwen/qwen3-coder')
   await expect(page.locator('.chat-model')).toHaveAttribute('title', /^qwen\/qwen3-coder/)
@@ -1409,7 +1409,7 @@ test('switching the model applies to the meter and to the next request', async (
   await openSettings(page)
   await expect(modelSelect).toHaveValue('qwen/qwen3-coder')
   await expect(modelSelect.locator('option:checked')).toHaveText('Qwen3 Coder')
-  await modelSelect.selectOption('google/gemini-4-neon')
+  await modelSelect.selectOption('~google/gemini-neon-latest')
   await expect(check.getByRole('button', { name: 'Low' })).toHaveAttribute('aria-pressed', 'true')
   await expect(composerCheck).toHaveValue('low')
 })
@@ -1437,7 +1437,7 @@ test('copy puts a debug report on the clipboard: settings, source, transcript �
   await expect(settings.getByRole('button', { name: 'Copied' })).toBeVisible()
   const text = await page.evaluate(() => navigator.clipboard.readText())
   expect(text).toContain('# Vibe3D debug report')
-  expect(text).toContain('model: google/gemini-4-neon · thinking: off')
+  expect(text).toContain('model: ~google/gemini-neon-latest · thinking: off')
   expect(text).toContain('[1] user:\na tiny cube')
   expect(text).toContain('[1] assistant:')
   expect(text).toContain('cube([3, 3, 3]);')
