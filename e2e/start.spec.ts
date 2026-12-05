@@ -25,8 +25,8 @@ async function stubModel(page: Page): Promise<void> {
       json: {
         data: [
           {
-            id: 'google/gemini-4-neon',
-            name: 'Gemini 4 Neon',
+            id: '~google/gemini-neon-latest',
+            name: 'Gemini Neon Latest',
             context_length: 200000,
             architecture: { input_modalities: ['text', 'image'] },
             pricing: { prompt: '0', completion: '0' },
