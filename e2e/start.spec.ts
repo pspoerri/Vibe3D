@@ -25,8 +25,8 @@ async function stubModel(page: Page): Promise<void> {
       json: {
         data: [
           {
-            id: '~anthropic/claude-sonnet-latest',
-            name: 'Claude Sonnet Latest',
+            id: 'google/gemini-4-neon',
+            name: 'Gemini 4 Neon',
             context_length: 200000,
             architecture: { input_modalities: ['text', 'image'] },
             pricing: { prompt: '0', completion: '0' },

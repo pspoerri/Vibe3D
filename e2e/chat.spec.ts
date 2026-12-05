@@ -57,8 +57,8 @@ async function seedKey(page: Page): Promise<void> {
       body: JSON.stringify({
         data: [
           {
-            id: '~anthropic/claude-sonnet-latest',
-            name: 'Claude Sonnet Latest',
+            id: 'google/gemini-4-neon',
+            name: 'Gemini 4 Neon',
             context_length: 1048576,
             architecture: { input_modalities: ['text', 'image'] },
             pricing: { prompt: '0.00000075', completion: '0.00000375' },
@@ -1355,8 +1355,8 @@ test('switching the model applies to the meter and to the next request', async (
       body: JSON.stringify({
         data: [
           {
-            id: '~anthropic/claude-sonnet-latest',
-            name: 'Claude Sonnet Latest',
+            id: 'google/gemini-4-neon',
+            name: 'Gemini 4 Neon',
             context_length: 1048576,
             architecture: { input_modalities: ['text', 'image'] },
             pricing: { prompt: '0.00000075', completion: '0.00000375' },
@@ -1384,12 +1384,12 @@ test('switching the model applies to the meter and to the next request', async (
   const modelSelect = settings.getByLabel('Model', { exact: true })
   const check = settings.getByRole('group', { name: 'Thinking' })
   const composerCheck = page.locator('.chat-check select')
-  // Thinking is per model: low on Sonnet must not follow us to Qwen, which
+  // Thinking is per model: low on Gemini must not follow us to Qwen, which
   // has no stored level and so sits at the default, high.
   await check.getByRole('button', { name: 'Low' }).click()
   await expect(composerCheck).toHaveValue('low')
   // The list is only the rolling aliases; any other id goes through Other.
-  await expect(modelSelect.locator('option')).toHaveText(['Claude Sonnet Latest · reads images', 'Other model…'])
+  await expect(modelSelect.locator('option')).toHaveText(['Gemini 4 Neon · reads images', 'Other model…'])
   await modelSelect.selectOption({ label: 'Other model…' })
   await settings.getByLabel('Model', { exact: true }).fill('qwen/qwen3-coder')
   await expect(page.locator('.chat-model')).toHaveAttribute('title', /^qwen\/qwen3-coder/)
@@ -1404,12 +1404,12 @@ test('switching the model applies to the meter and to the next request', async (
   expect(body.model).toBe('qwen/qwen3-coder')
   expect(body.reasoning).toEqual({ effort: 'high' })
 
-  // And Sonnet still remembers its own level.
+  // And Gemini still remembers its own level.
   // Reopened, the typed id shows by its catalogue name, beside the aliases.
   await openSettings(page)
   await expect(modelSelect).toHaveValue('qwen/qwen3-coder')
   await expect(modelSelect.locator('option:checked')).toHaveText('Qwen3 Coder')
-  await modelSelect.selectOption('~anthropic/claude-sonnet-latest')
+  await modelSelect.selectOption('google/gemini-4-neon')
   await expect(check.getByRole('button', { name: 'Low' })).toHaveAttribute('aria-pressed', 'true')
   await expect(composerCheck).toHaveValue('low')
 })
@@ -1437,7 +1437,7 @@ test('copy puts a debug report on the clipboard: settings, source, transcript �
   await expect(settings.getByRole('button', { name: 'Copied' })).toBeVisible()
   const text = await page.evaluate(() => navigator.clipboard.readText())
   expect(text).toContain('# Vibe3D debug report')
-  expect(text).toContain('model: ~anthropic/claude-sonnet-latest · thinking: off')
+  expect(text).toContain('model: google/gemini-4-neon · thinking: off')
   expect(text).toContain('[1] user:\na tiny cube')
   expect(text).toContain('[1] assistant:')
   expect(text).toContain('cube([3, 3, 3]);')
