@@ -34,13 +34,13 @@ test('compiles the starter model and reports its size', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('opens the potted plant example and compiles it', async ({ page }) => {
+test('opens the potted Monstera example and compiles it', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
 
   await page.goto('/')
-  await page.getByRole('button', { name: 'Potted plant' }).click({ timeout: 90_000 })
-  await expect(page.locator('.doc-name')).toHaveText('A potted plant')
+  await page.getByRole('button', { name: 'Potted Monstera' }).click({ timeout: 90_000 })
+  await expect(page.locator('.doc-name')).toHaveText('A potted Monstera')
   // Hulls of spheres at $fn = 48: the slowest example by far, so the long wait.
   await expect(page.locator('.tag', { hasText: 'mm' })).toBeVisible({ timeout: 180_000 })
   await expect(page.locator('.error')).toBeHidden()
@@ -442,8 +442,8 @@ test('a share link opens as a new document with that source', async ({ page }) =
 })
 
 test('an example link opens that example as a new document', async ({ page }) => {
-  await page.goto('/#example=potted-plant')
-  await expect(page.locator('.doc-name')).toHaveText('A potted plant', { timeout: 90_000 })
+  await page.goto('/#example=monstera')
+  await expect(page.locator('.doc-name')).toHaveText('A potted Monstera', { timeout: 90_000 })
   expect(page.url()).not.toContain('#example=')
 })
 

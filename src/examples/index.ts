@@ -1,6 +1,6 @@
 import sign from './biergarten-sign.scad?raw'
 import plate from './mounting-plate.scad?raw'
-import plant from './potted-plant.scad?raw'
+import monstera from './monstera.scad?raw'
 
 /**
  * Example documents. Each is a `.scad` file imported verbatim, so it is also
@@ -9,7 +9,7 @@ import plant from './potted-plant.scad?raw'
  */
 export const EXAMPLES: readonly { name: string; slug: string; source: string }[] = [
   { name: 'A mounting plate', slug: 'mounting-plate', source: plate },
-  { name: 'A potted plant', slug: 'potted-plant', source: plant },
+  { name: 'A potted Monstera', slug: 'monstera', source: monstera },
   { name: 'A Biergarten sign', slug: 'biergarten-sign', source: sign },
 ]
 

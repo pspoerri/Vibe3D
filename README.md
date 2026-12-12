@@ -70,9 +70,9 @@ becomes 50.8 mm in the source.
 ## Examples, colour and names
 
 The start window offers three example models from [`src/examples`](src/examples): a mounting
-plate, a potted plant and a Biergarten sign. Each is a plain `.scad` file that also opens in
+plate, a potted Monstera and a Biergarten sign. Each is a plain `.scad` file that also opens in
 desktop OpenSCAD. A link can open an example directly as a new document. Add
-`#example=mounting-plate`, `#example=potted-plant` or `#example=biergarten-sign` to the app's
+`#example=mounting-plate`, `#example=monstera` or `#example=biergarten-sign` to the app's
 URL.
 
 The viewport shows the colours that `color()` sets in the source. They apply per face and survive

@@ -8,12 +8,12 @@ test('every example is titled by its first line, carries PART markers, and its s
     expect(source, name).toContain('// ---- PART 1 ----')
     expect(scanParams(source).length, name).toBeGreaterThan(0)
   }
-  expect(EXAMPLES.map((e) => e.name)).toEqual(['A mounting plate', 'A potted plant', 'A Biergarten sign'])
+  expect(EXAMPLES.map((e) => e.name)).toEqual(['A mounting plate', 'A potted Monstera', 'A Biergarten sign'])
   expect(STARTER).toBe(EXAMPLES[0]!.source)
 })
 
 test('an #example=<slug> link names an example by its file stem', () => {
-  expect(exampleFromHash('#example=potted-plant')).toBe(EXAMPLES[1]!.source)
+  expect(exampleFromHash('#example=monstera')).toBe(EXAMPLES[1]!.source)
   expect(exampleFromHash('#example=nope')).toBeNull()
   expect(exampleFromHash('')).toBeNull()
 })
