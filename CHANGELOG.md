@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.4 — 2026-12-12
+
+- **The link preview is the Monstera.** `og.png` is a screenshot of a potted Monstera made in the
+  app, and the README shows it with the share link that opens the model.
+
 ## v0.6.3 — 2026-12-05
 
 - **Export is always on, and offers the project file.** **Project** sits beside 3MF, STL and OBJ
