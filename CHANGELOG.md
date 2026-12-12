@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.6.5 — 2026-12-12
 
 - **The potted Monstera is an example.** It replaces the potted plant in the start window, and
   `#example=monstera` opens it. `#example=potted-plant` no longer opens anything.
