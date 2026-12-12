@@ -182,7 +182,7 @@ src/
   export/download.ts     bytes → file download; DownloadFormat = binstl | 3mf | obj
   examples/
     index.ts             EXAMPLES for the start window + STARTER; each .scad imported ?raw
-    *.scad               the mounting plate, the potted plant (colour() per part)
+    *.scad               the mounting plate, the potted Monstera (colour() per part)
 ```
 
 **No state library.** §2 once implied `zustand`; plain React state carried Milestone 2, and
